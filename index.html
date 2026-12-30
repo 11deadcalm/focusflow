@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta
+    name="description"
+    content="FocusFlow is a calm app and website blocker designed for minimal distraction and present, uninterrupted focus."
+  />
+  <title>FocusFlow — Quiet the noise. Stay present.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="FocusFlow home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+            <circle cx="12" cy="12" r="9.5" stroke="currentColor" stroke-width="1.5" stroke-opacity="0.32" />
+            <circle cx="12" cy="12" r="5" stroke="currentColor" stroke-width="1.5" />
+            <circle cx="12" cy="12" r="1.75" fill="currentColor" />
+          </svg>
+        </span>
+        <span class="brand-name">FocusFlow</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary">
+        <a href="#capabilities">What it does</a>
+        <a href="#reality">The reality</a>
+        <a href="#demo">Pause screen</a>
+        <a href="#how-it-works">How it works</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="btn btn-primary btn-sm" type="button" data-open-download>Download</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">App &amp; website blocker · Desktop &amp; Mobile</p>
+          <h1>Quiet the noise.<br /><em>Stay where you are.</em></h1>
+          <p class="hero-lead">
+            FocusFlow closes the doors to distracting apps and websites while you work, study, or rest—so your attention stays in the present moment without constant willpower battles.
+          </p>
+
+          <div class="hero-cta-row">
+            <button class="btn btn-primary" type="button" data-open-download>Get FocusFlow</button>
+            <a class="btn-link" href="#reality">What actually happens →</a>
+          </div>
+
+          <p class="hero-note">Light by design. No streaks to lose, no social feed, no noisy dashboards.</p>
+        </div>
+
+        <!-- Calm Interactive Session Preview -->
+        <aside class="session-card" aria-label="Interactive FocusFlow session preview">
+          <div class="session-card-head">
+            <div class="session-status">
+              <span class="status-dot" id="session-dot" aria-hidden="true"></span>
+              <span id="session-status-text">Ready for a quiet window</span>
+            </div>
+            <span class="session-badge" id="blocked-count-label">3 paused</span>
+          </div>
+
+          <div class="mode-tabs" role="tablist" aria-label="FocusFlow modes">
+            <button type="button" class="mode-tab is-active" role="tab" aria-selected="true" data-mode="blocking">
+              Blocking
+            </button>
+            <button type="button" class="mode-tab" role="tab" aria-selected="false" data-mode="pomodoro">
+              Pomodoro
+            </button>
+            <button type="button" class="mode-tab" role="tab" aria-selected="false" data-mode="stopwatch">
+              Stopwatch
+            </button>
+            <button type="button" class="mode-tab" role="tab" aria-selected="false" data-mode="schedule">
+              Schedule
+            </button>
+          </div>
+
+          <div class="timer-display">
+            <div class="timer-value" id="timer-display" aria-live="polite">25:00</div>
+
+            <!-- Blocking mode controls (original) -->
+            <div class="duration-pills" id="blocking-controls" role="group" aria-label="Session length">
+              <button type="button" class="pill" data-minutes="15">15m</button>
+              <button type="button" class="pill is-active" data-minutes="25">25m</button>
+              <button type="button" class="pill" data-minutes="45">45m</button>
+              <button type="button" class="pill" data-minutes="90">90m</button>
+            </div>
+
+            <!-- Pomodoro mode controls -->
+            <div class="mode-subcontrols" id="pomodoro-controls" hidden>
+              <div class="duration-pills" role="group" aria-label="Pomodoro phase">
+                <button type="button" class="pill is-active" data-pomo-phase="focus" data-pomo-minutes="25">Focus 25m</button>
+                <button type="button" class="pill" data-pomo-phase="short" data-pomo-minutes="5">Break 5m</button>
+                <button type="button" class="pill" data-pomo-phase="long" data-pomo-minutes="15">Long 15m</button>
+              </div>
+              <p class="pomo-meta" id="pomo-meta">Cycle 1 of 4 · Distractions stay paused during focus</p>
+            </div>
+
+            <!-- Stopwatch mode controls -->
+            <div class="mode-subcontrols" id="stopwatch-controls" hidden>
+              <div class="stopwatch-row">
+                <button type="button" class="pill stopwatch-lap-btn" id="lap-btn" disabled>Mark lap</button>
+              </div>
+              <ul class="lap-list" id="lap-list" hidden aria-label="Recorded laps"></ul>
+            </div>
+
+            <!-- Scheduled Focus Session controls -->
+            <div class="mode-subcontrols" id="schedule-controls" hidden>
+              <div class="schedule-time-row">
+                <label class="time-field">
+                  <span>From</span>
+                  <input type="time" id="schedule-start" value="09:00" />
+                </label>
+                <span class="time-arrow" aria-hidden="true">→</span>
+                <label class="time-field">
+                  <span>To</span>
+                  <input type="time" id="schedule-end" value="11:00" />
+                </label>
+              </div>
+              <p class="pomo-meta" id="schedule-meta">Auto-starts daily with a 5-second warning countdown</p>
+              <div class="stopwatch-row">
+                <button type="button" class="pill stopwatch-lap-btn" id="schedule-preview-btn">
+                  Preview 5s warning
+                </button>
+              </div>
+            </div>
+
+            <!-- 5-Second Auto-Start Warning Banner -->
+            <div class="warning-banner" id="warning-banner" role="alert" aria-live="assertive" hidden>
+              <div class="warning-head">
+                <span class="warning-dot" aria-hidden="true"></span>
+                <span>Focus session starting in <strong id="warning-count">5</strong>s</span>
+              </div>
+              <p class="warning-sub">Save anything open. Selected apps &amp; sites pause when it reaches zero.</p>
+              <button type="button" class="btn btn-ghost btn-xs" id="warning-cancel-btn">Cancel</button>
+            </div>
+          </div>
+
+          <div class="shield-list" id="shield-list" role="group" aria-label="Apps and websites to pause">
+            <button type="button" class="shield-item is-enabled" data-shield aria-pressed="true">
+              <span class="shield-info">
+                <span class="shield-title">Social feeds</span>
+                <span class="shield-meta">Apps &amp; browser domains</span>
+              </span>
+              <span class="shield-toggle" aria-hidden="true"></span>
+            </button>
+
+            <button type="button" class="shield-item is-enabled" data-shield aria-pressed="true">
+              <span class="shield-info">
+                <span class="shield-title">Short-form video</span>
+                <span class="shield-meta">Infinite scroll &amp; autoplay</span>
+              </span>
+              <span class="shield-toggle" aria-hidden="true"></span>
+            </button>
+
+            <button type="button" class="shield-item is-enabled" data-shield aria-pressed="true">
+              <span class="shield-info">
+                <span class="shield-title">News &amp; forums</span>
+                <span class="shield-meta">Habit-check tabs</span>
+              </span>
+              <span class="shield-toggle" aria-hidden="true"></span>
+            </button>
+
+            <button type="button" class="shield-item" data-shield aria-pressed="false">
+              <span class="shield-info">
+                <span class="shield-title">Group messaging</span>
+                <span class="shield-meta">Optional quiet mode</span>
+              </span>
+              <span class="shield-toggle" aria-hidden="true"></span>
+            </button>
+          </div>
+
+          <div class="card-extras">
+            <label class="strict-toggle-row">
+              <span class="strict-label">Strict lock <span class="strict-hint">Prevent early stop</span></span>
+              <input type="checkbox" id="strict-lock-toggle" />
+              <span class="shield-toggle" aria-hidden="true"></span>
+            </label>
+
+            <button type="button" class="add-block-trigger" id="add-block-trigger">+ Add app or website</button>
+            <form class="add-block-form" id="add-block-form" hidden>
+              <label for="add-block-input" class="sr-only">App or website name</label>
+              <input id="add-block-input" type="text" placeholder="e.g. youtube.com or Discord" maxlength="36" />
+              <button type="submit" class="btn btn-primary btn-xs">Add</button>
+            </form>
+          </div>
+
+          <div class="session-actions">
+            <button type="button" class="btn btn-primary btn-full" id="session-toggle-btn">
+              Start quiet session
+            </button>
+            <button type="button" class="btn-subtle" id="session-reset-btn" hidden>
+              End &amp; reset
+            </button>
+          </div>
+
+          <!-- Inline Download Toggle Panel -->
+          <div class="download-prompt" id="download-prompt" role="region" aria-label="Download FocusFlow prompt" hidden>
+            <div class="download-prompt-head">
+              <span class="download-prompt-title">Ready to start for real?</span>
+              <button type="button" class="download-prompt-close" id="download-prompt-close" aria-label="Close download prompt">×</button>
+            </div>
+            <p class="download-prompt-text" id="download-prompt-text">
+              This page is a preview—it can’t block apps or websites in your browser. Download FocusFlow to run this session for real.
+            </p>
+            <div class="download-prompt-actions">
+              <button type="button" class="btn btn-primary btn-sm" id="prompt-download-btn">
+                Download FocusFlow
+              </button>
+              <button type="button" class="btn btn-ghost btn-sm" id="prompt-dismiss-btn">
+                Not now
+              </button>
+            </div>
+          </div>
+
+          <p class="session-footnote" id="session-footnote">
+            Try toggling items or switching modes to preview how FocusFlow works.
+          </p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- What FocusFlow Can Do (Skills / Capabilities) -->
+    <section class="section section-alt" id="capabilities">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">What FocusFlow can do</p>
+          <h2>Simple tools that guard your attention—and then get out of the way.</h2>
+          <p class="section-desc">
+            Every feature exists to create calm, predictable boundaries around your digital environment. Nothing extra to manage.
+          </p>
+        </div>
+
+        <div class="capabilities-grid">
+          <article class="cap-card">
+            <span class="cap-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                <rect x="6" y="3" width="12" height="18" rx="3" stroke="currentColor" stroke-width="1.6" />
+                <path d="M9.5 17.5h5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+              </svg>
+            </span>
+            <h3>App blocking</h3>
+            <p>
+              Automatically closes or locks selected desktop and mobile apps during your focus hours, so notifications and badges can’t pull you in.
+            </p>
+          </article>
+
+          <article class="cap-card">
+            <span class="cap-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                <circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="1.6" />
+                <path d="M3.5 12h17M12 3.5c2.6 2.7 2.6 14.3 0 17M12 3.5c-2.6 2.7-2.6 14.3 0 17" stroke="currentColor" stroke-width="1.4" />
+              </svg>
+            </span>
+            <h3>Website blocking</h3>
+            <p>
+              Blocks specific domains, subdomains, and infinite-scroll feeds across every browser at once—no loophole from switching tabs.
+            </p>
+          </article>
+
+          <article class="cap-card">
+            <span class="cap-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                <circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="1.6" />
+                <path d="M12 7.5v4.8l3.2 2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </span>
+            <h3>Scheduled calm hours</h3>
+            <p>
+              Set recurring blocks—like weekday mornings or late evenings—so focus starts automatically instead of relying on daily motivation.
+            </p>
+          </article>
+
+          <article class="cap-card">
+            <span class="cap-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                <rect x="5" y="11" width="14" height="9" rx="2.5" stroke="currentColor" stroke-width="1.6" />
+                <path d="M8.5 11V8a3.5 3.5 0 0 1 7 0v3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+              </svg>
+            </span>
+            <h3>Optional strict mode</h3>
+            <p>
+              When you want firm protection, lock an active session so you can’t disable your own rules on a passing impulse.
+            </p>
+          </article>
+
+          <article class="cap-card">
+            <span class="cap-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                <path d="M12 4.5a7.5 7.5 0 1 0 7.5 7.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+                <circle cx="12" cy="12" r="2.6" stroke="currentColor" stroke-width="1.6" />
+              </svg>
+            </span>
+            <h3>Mindful pause screen</h3>
+            <p>
+              Instead of a harsh red warning, blocked pages open a quiet breathing pause that reminds you of the hour you chose to protect.
+            </p>
+          </article>
+
+          <article class="cap-card">
+            <span class="cap-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                <path d="M5 12.5l4.2 4.2L19 7" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </span>
+            <h3>Gentle allowlists</h3>
+            <p>
+              Keep the exact docs, research pages, and work tools you actually need reachable while everything unrelated stays quietly closed.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Actual Facts of Using an App & Website Blocker -->
+    <section class="section" id="reality">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">What actually happens</p>
+          <h2>The honest reality of using an app and website blocker.</h2>
+          <p class="section-desc">
+            No magic switch. No instant productivity miracle. Here is what genuinely happens when FocusFlow removes your usual digital escape routes.
+          </p>
+        </div>
+
+        <div class="timeline">
+          <div class="timeline-step">
+            <span class="timeline-time">First 5 minutes</span>
+            <h3>You catch the reflex.</h3>
+            <p>
+              You’ll still open a new tab or reach for your phone without deciding to. Seeing the calm pause screen reveals how automatic that loop really is.
+            </p>
+          </div>
+          <div class="timeline-step">
+            <span class="timeline-time">Minutes 10 to 25</span>
+            <h3>Boredom arrives, then settles.</h3>
+            <p>
+              Without quick novelty to jump to, the mind feels mildly restless for a few minutes. Staying past that dip is where deep, steady attention actually begins.
+            </p>
+          </div>
+          <div class="timeline-step">
+            <span class="timeline-time">Over a few weeks</span>
+            <h3>Fewer switches, calmer days.</h3>
+            <p>
+              Your fingers stop reaching for blocked tabs as often. Work finishes with fewer half-open loops, and downtime feels more intentional because you chose it.
+            </p>
+          </div>
+        </div>
+
+        <div class="facts-grid">
+          <div class="facts-card">
+            <h3>What a blocker really does</h3>
+            <ul class="facts-list">
+              <li>Adds physical friction between an impulse and an open tab, which breaks autopilot checking.</li>
+              <li>Protects continuous focus—research on workplace interruptions shows it takes about <strong>23 minutes</strong> to fully return to a task after switching away.<sup>1</sup></li>
+              <li>Makes your hidden habits visible simply by counting how often you run into the boundary.</li>
+              <li>Saves mental energy: you make the decision <em>once</em>, not forty times an hour.</li>
+            </ul>
+          </div>
+
+          <div class="facts-card facts-card-muted">
+            <h3>What it won’t do for you</h3>
+            <ul class="facts-list facts-list-honest">
+              <li>It won’t force you to start a hard task—you can still stare at a blank document.</li>
+              <li>It won’t erase the urge to check something overnight; habits soften with repetition.</li>
+              <li>It won’t replace rest. If you’re genuinely tired, the right choice is to step away from the screen.</li>
+              <li>It isn’t a punishment tool. It simply clears the room so you have a fair chance to stay present.</li>
+            </ul>
+          </div>
+        </div>
+
+        <p class="citation-note">
+          <sup>1</sup> Gloria Mark, Daniela Gudith &amp; Ulrich Klocke, <em>“The Cost of Interrupted Work: More Speed and Stress,”</em> UC Irvine / CHI.
+        </p>
+      </div>
+    </section>
+
+    <!-- Interactive Mindful Pause Simulator -->
+    <section class="section section-alt" id="demo">
+      <div class="container demo-layout">
+        <div class="demo-copy">
+          <p class="eyebrow">Try the pause</p>
+          <h2>See what replaces the distraction.</h2>
+          <p class="section-desc">
+            When you click a habit-check link during a FocusFlow session, you don’t get a jarring error message. You get a quiet moment to notice what you were doing and return.
+          </p>
+          <p class="demo-prompt-label">Tap an example site to preview the screen:</p>
+          <div class="site-chips" role="group" aria-label="Sample blocked websites">
+            <button type="button" class="site-chip is-selected" data-site="social.feed">social.feed</button>
+            <button type="button" class="site-chip" data-site="video.shorts">video.shorts</button>
+            <button type="button" class="site-chip" data-site="news.loop">news.loop</button>
+            <button type="button" class="site-chip" data-site="group.chat">group.chat</button>
+          </div>
+        </div>
+
+        <div class="pause-preview" aria-live="polite">
+          <div class="pause-browser-bar">
+            <span class="dot"></span>
+            <span class="dot"></span>
+            <span class="dot"></span>
+            <span class="pause-url" id="pause-url">social.feed</span>
+          </div>
+          <div class="pause-body">
+            <div class="breath-ring" id="breath-ring" aria-hidden="true">
+              <div class="breath-core"></div>
+            </div>
+            <p class="pause-kicker" id="pause-kicker">Paused by FocusFlow</p>
+            <h3 class="pause-title" id="pause-title">You chose to stay present right now.</h3>
+            <p class="pause-text" id="pause-text">
+              Take one slow breath. Most impulses pass in less than a minute when you don’t feed them.
+            </p>
+            <div class="pause-actions">
+              <button type="button" class="btn btn-primary btn-sm" id="pause-return-btn">Return to focus</button>
+              <button type="button" class="btn btn-ghost btn-sm" id="pause-wait-btn">Give me 2 minutes</button>
+            </div>
+            <p class="pause-feedback" id="pause-feedback" hidden></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- How it works -->
+    <section class="section" id="how-it-works">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">How it works</p>
+          <h2>Three quiet steps to a clearer day.</h2>
+        </div>
+
+        <ol class="steps-list">
+          <li>
+            <span class="step-num">01</span>
+            <div>
+              <h3>Choose what interrupts you</h3>
+              <p>Add the apps and websites you tend to open on autopilot—nothing more complicated than a simple list.</p>
+            </div>
+          </li>
+          <li>
+            <span class="step-num">02</span>
+            <div>
+              <h3>Start a window or schedule it</h3>
+              <p>Begin a session with one click, or let recurring morning and evening hours activate automatically.</p>
+            </div>
+          </li>
+          <li>
+            <span class="step-num">03</span>
+            <div>
+              <h3>Be where you are</h3>
+              <p>Work, read, write, or spend time offline without the constant tug of tabs waiting in the background.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Calm Final CTA -->
+    <section class="section cta-section" id="download">
+      <div class="container cta-inner">
+        <p class="eyebrow">FocusFlow</p>
+        <h2>Make room for what matters today.</h2>
+        <p class="section-desc">
+          Available across your desk and pocket. Light on your battery, silent in your menu bar, and built to stay out of the way.
+        </p>
+
+        <div class="platform-pills" role="group" aria-label="Choose your platform">
+          <button type="button" class="pill is-active" data-platform="macOS">macOS</button>
+          <button type="button" class="pill" data-platform="Windows">Windows</button>
+          <button type="button" class="pill" data-platform="iOS">iOS</button>
+          <button type="button" class="pill" data-platform="Android">Android</button>
+          <button type="button" class="pill" data-platform="Browser">Browser</button>
+        </div>
+
+        <button type="button" class="btn btn-primary" id="cta-download-btn">
+          Download for macOS
+        </button>
+        <p class="cta-note">Private by default. Your blocked list stays on your device.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="brand-name">FocusFlow</span>
+        <span class="footer-tagline">Quiet technology for present attention.</span>
+      </div>
+      <div class="footer-links">
+        <a href="#capabilities">What it does</a>
+        <a href="#reality">The reality</a>
+        <a href="#demo">Pause screen</a>
+        <a href="#top">Back to top</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Minimal Download Dialog -->
+  <dialog class="modal" id="download-modal" aria-labelledby="modal-title">
+    <div class="modal-inner">
+      <button type="button" class="modal-close" id="modal-close" aria-label="Close dialog">×</button>
+      <p class="eyebrow">FocusFlow</p>
+      <h3 id="modal-title">Get FocusFlow for <span id="modal-platform">macOS</span></h3>
+      <p class="modal-desc">
+        FocusFlow is a calm concept release. Leave your email if you’d like a single quiet note when the installer is ready—no newsletters or reminders.
+      </p>
+      <form id="notify-form" class="modal-form">
+        <label for="notify-email" class="sr-only">Email address</label>
+        <input
+          id="notify-email"
+          type="email"
+          placeholder="you@example.com"
+          autocomplete="email"
+          required
+        />
+        <button type="submit" class="btn btn-primary">Notify me once</button>
+      </form>
+      <p class="modal-confirmation" id="modal-confirmation" hidden></p>
+    </div>
+  </dialog>
+
+  <script src="script.js"></script>
+</body>
+</html>
